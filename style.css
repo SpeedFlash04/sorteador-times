@@ -1,0 +1,148 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+
+    background: #111827;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+
+}
+
+.container {
+
+    width: 900px;
+    max-width: 100%;
+
+}
+
+h1 {
+
+    text-align: center;
+    margin-bottom: 30px;
+
+}
+
+.input-area {
+
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+
+}
+
+input {
+
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+
+}
+
+button {
+
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+
+}
+
+button:hover {
+
+    background: #1d4ed8;
+
+}
+
+ul {
+
+    list-style: none;
+    margin-top: 10px;
+    margin-bottom: 30px;
+
+}
+
+li {
+
+    background: #1f2937;
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.remove {
+
+    background: red;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+
+}
+
+.options {
+
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+
+}
+
+select {
+
+    padding: 10px;
+
+}
+
+#teamsContainer {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+
+}
+
+.team {
+
+    background: #1f2937;
+    border-radius: 10px;
+    padding: 20px;
+
+}
+
+.team h3 {
+
+    text-align: center;
+    margin-bottom: 15px;
+    color: #60a5fa;
+
+}
+
+.team ul {
+
+    margin: 0;
+
+}
+
+.team li {
+
+    background: #374151;
+
+}
