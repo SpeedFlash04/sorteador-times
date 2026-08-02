@@ -2,6 +2,17 @@
 
 let players = JSON.parse(localStorage.getItem("players")) || [];
 
+// Atualiza jogadores antigos
+players = players.map(player => {
+    if (typeof player === "string") {
+        return {
+            nome: player,
+            presente: true
+        };
+    }
+    return player;
+});
+
 // Salva no navegador
 
 function savePlayers() {
@@ -19,17 +30,38 @@ function renderPlayers() {
     players.forEach((player, index) => {
 
         list.innerHTML += `
-            <li>
-                ${player}
 
-                <span class="remove" onclick="removePlayer(${index})">
-                    ❌
-                </span>
+        <li>
 
-            </li>
+            <label>
+
+                <input
+                    type="checkbox"
+                    ${player.presente ? "checked" : ""}
+                    onchange="togglePresence(${index})"
+                >
+
+                ${player.nome}
+
+            </label>
+
+            <span class="remove" onclick="removePlayer(${index})">
+                ❌
+            </span>
+
+        </li>
+
         `;
 
     });
+
+}
+
+function togglePresence(index) {
+
+    players[index].presente = !players[index].presente;
+
+    savePlayers();
 
 }
 
@@ -43,7 +75,7 @@ function addPlayer() {
 
     if (name === "") return;
 
-    if (players.includes(name)) {
+    if (players.some(p => p.nome.toLowerCase() === name.toLowerCase())) {
 
         alert("Esse jogador já existe.");
 
@@ -51,7 +83,10 @@ function addPlayer() {
 
     }
 
-    players.push(name);
+    players.push({
+        nome: name,
+        presente: true
+    });
 
     savePlayers();
 
@@ -121,7 +156,9 @@ function drawTeams() {
 
     const qtdTimes = parseInt(document.getElementById("teamCount").value);
 
-    const shuffled = [...players];
+    const shuffled = players
+        .filter(player => player.presente)
+        .map(player => player.nome);
 
     shuffle(shuffled);
 
