@@ -1,20 +1,14 @@
-const players = [];
+// Carrega jogadores salvos
 
-function addPlayer() {
+let players = JSON.parse(localStorage.getItem("players")) || [];
 
-    const input = document.getElementById("playerName");
+// Salva no navegador
 
-    const name = input.value.trim();
-
-    if (name === "") return;
-
-    players.push(name);
-
-    input.value = "";
-
-    renderPlayers();
-
+function savePlayers() {
+    localStorage.setItem("players", JSON.stringify(players));
 }
+
+// Atualiza lista
 
 function renderPlayers() {
 
@@ -25,30 +19,81 @@ function renderPlayers() {
     players.forEach((player, index) => {
 
         list.innerHTML += `
+            <li>
+                ${player}
 
-        <li>
+                <span class="remove" onclick="removePlayer(${index})">
+                    ❌
+                </span>
 
-            ${player}
-
-            <span class="remove" onclick="removePlayer(${index})">
-                ❌
-            </span>
-
-        </li>
-
+            </li>
         `;
 
     });
 
 }
 
+// Adiciona jogador
+
+function addPlayer() {
+
+    const input = document.getElementById("playerName");
+
+    const name = input.value.trim();
+
+    if (name === "") return;
+
+    if (players.includes(name)) {
+
+        alert("Esse jogador já existe.");
+
+        return;
+
+    }
+
+    players.push(name);
+
+    savePlayers();
+
+    renderPlayers();
+
+    input.value = "";
+
+    input.focus();
+
+}
+
+// Remover jogador
+
 function removePlayer(index) {
 
     players.splice(index, 1);
 
+    savePlayers();
+
     renderPlayers();
 
 }
+
+// Limpar lista
+
+function clearPlayers() {
+
+    if (confirm("Deseja apagar todos os jogadores?")) {
+
+        players = [];
+
+        savePlayers();
+
+        renderPlayers();
+
+        document.getElementById("teamsContainer").innerHTML = "";
+
+    }
+
+}
+
+// Embaralhar
 
 function shuffle(array) {
 
@@ -62,11 +107,13 @@ function shuffle(array) {
 
 }
 
+// Sortear
+
 function drawTeams() {
 
     if (players.length < 2) {
 
-        alert("Cadastre jogadores.");
+        alert("Cadastre pelo menos 2 jogadores.");
 
         return;
 
@@ -95,6 +142,8 @@ function drawTeams() {
     renderTeams(teams);
 
 }
+
+// Mostrar times
 
 function renderTeams(teams) {
 
@@ -133,3 +182,19 @@ function renderTeams(teams) {
     });
 
 }
+
+// Enter adiciona jogador
+
+document.getElementById("playerName").addEventListener("keypress", function (e) {
+
+    if (e.key === "Enter") {
+
+        addPlayer();
+
+    }
+
+});
+
+// Carrega automaticamente quando abrir o site
+
+renderPlayers();

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorteador de Times de Vôlei</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,24 +16,36 @@
         <h1>🏐 Sorteador de Times</h1>
 
         <div class="input-area">
+
             <input type="text" id="playerName" placeholder="Nome do jogador">
 
-            <button onclick="addPlayer()">Adicionar</button>
+            <button onclick="addPlayer()">
+                Adicionar
+            </button>
+
         </div>
 
         <h2>Jogadores</h2>
 
         <ul id="playerList"></ul>
 
+        <button onclick="clearPlayers()">
+            🗑 Limpar Lista
+        </button>
+
+        <br><br>
+
         <div class="options">
 
-            <label>Número de Times</label>
+            <label>Número de Times:</label>
 
             <select id="teamCount">
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
+
+                <option value="2">2 Times</option>
+                <option value="3">3 Times</option>
+                <option value="4">4 Times</option>
+                <option value="5">5 Times</option>
+
             </select>
 
             <button onclick="drawTeams()">
