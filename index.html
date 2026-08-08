@@ -4,58 +4,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sorteador de Times de Vôlei</title>
+
+    <title>🏐 Sorteador de Times de Vôlei</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <main class="container">
 
-        <h1>🏐 Sorteador de Times</h1>
+        <header class="header">
 
-        <div class="input-area">
+            <div class="logo">
+                🏐
+            </div>
 
-            <input type="text" id="playerName" placeholder="Nome do jogador">
+            <div>
+                <h1>Sorteador de Times</h1>
+                <p>Monte times equilibrados para sua partida de vôlei.</p>
+            </div>
 
-            <button onclick="addPlayer()">
-                Adicionar
+        </header>
+
+
+        <!-- CADASTRO -->
+
+        <section class="card">
+
+            <h2>➕ Adicionar jogador</h2>
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label for="playerName">
+                        Nome
+                    </label>
+
+                    <input type="text" id="playerName" placeholder="Digite o nome" maxlength="30">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="playerGender">
+                        Gênero
+                    </label>
+
+                    <select id="playerGender">
+
+                        <option value="masculino">
+                            Masculino
+                        </option>
+
+                        <option value="feminino">
+                            Feminino
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="playerLevel">
+                        Nível
+                    </label>
+
+                    <select id="playerLevel">
+
+                        <option value="1">
+                            ⭐ 1 - Iniciante
+                        </option>
+
+                        <option value="2">
+                            ⭐⭐ 2 - Básico
+                        </option>
+
+                        <option value="3" selected>
+                            ⭐⭐⭐ 3 - Avançado
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <button class="primary-button" onclick="addPlayer()">
+                ➕ Adicionar jogador
             </button>
 
-        </div>
+        </section>
 
-        <h2>Jogadores</h2>
 
-        <ul id="playerList"></ul>
+        <!-- LISTA DE JOGADORES -->
 
-        <button onclick="clearPlayers()">
-            🗑 Limpar Lista
-        </button>
+        <section class="card">
 
-        <br><br>
+            <div class="section-header">
 
-        <div class="options">
+                <div>
 
-            <label>Número de Times:</label>
+                    <h2>👥 Jogadores</h2>
 
-            <select id="teamCount">
+                    <p id="playerCounter">
+                        0 jogadores
+                    </p>
 
-                <option value="2">2 Times</option>
-                <option value="3">3 Times</option>
-                <option value="4">4 Times</option>
+                </div>
 
-            </select>
+                <button class="danger-button" onclick="clearPlayers()">
+                    🗑️ Limpar lista
+                </button>
 
-            <button onclick="drawTeams()">
-                🎲 Sortear Times
-            </button>
+            </div>
 
-        </div>
 
-        <div id="teamsContainer"></div>
+            <div id="playerList" class="player-list"></div>
 
-    </div>
+
+            <div id="emptyMessage" class="empty-message">
+
+                <span>🏐</span>
+
+                <p>
+                    Nenhum jogador cadastrado.
+                </p>
+
+                <small>
+                    Adicione os jogadores acima para começar.
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONFIGURAÇÃO DO SORTEIO -->
+
+        <section class="card">
+
+            <h2>⚙️ Configuração do sorteio</h2>
+
+            <div class="draw-options">
+
+                <div class="field">
+
+                    <label for="teamCount">
+                        Número de times
+                    </label>
+
+                    <select id="teamCount">
+
+                        <option value="2">
+                            2 times
+                        </option>
+
+                        <option value="3">
+                            3 times
+                        </option>
+
+                        <option value="4">
+                            4 times
+                        </option>
+
+                        <option value="5">
+                            5 times
+                        </option>
+
+                        <option value="6">
+                            6 times
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button class="draw-button" onclick="drawTeams()">
+                    🎲 Sortear times
+                </button>
+
+            </div>
+
+
+            <div class="balance-info">
+
+                <strong>⚖️ Como funciona o equilíbrio?</strong>
+
+                <p>
+                    O sistema considera a quantidade de jogadores,
+                    o gênero e o nível de cada jogador para tentar
+                    criar times equilibrados.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTADO -->
+
+        <section id="resultSection" class="card result-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>🏆 Times sorteados</h2>
+
+                    <p>
+                        Apenas jogadores presentes participam.
+                    </p>
+
+                </div>
+
+                <button class="secondary-button" onclick="copyTeams()">
+                    📋 Copiar times
+                </button>
+
+            </div>
+
+
+            <div id="teamsContainer" class="teams-container">
+
+                <div class="no-teams">
+                    🎲
+                    <p>
+                        Clique em "Sortear times" para começar.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
 
     <script src="script.js"></script>
 
